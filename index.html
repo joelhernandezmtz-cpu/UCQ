@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Digital — UCQ Querétaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0a0a;
+  --paper: #f5f3ee;
+  --red: #c0392b;
+  --red-dark: #7b241c;
+  --amber: #d35400;
+  --green: #1a6632;
+  --blue: #1a3a5c;
+  --blue-lt: #e8eff7;
+  --mid: #5a5750;
+  --light: #dddad3;
+  --accent: #c0392b;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  background: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 39px,
+    rgba(255,255,255,0.03) 39px,
+    rgba(255,255,255,0.03) 40px
+  );
+  pointer-events: none;
+}
+
+.cover-top {
+  padding: 2.5rem 3rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.cover-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+}
+
+.cover-confidential {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  text-transform: uppercase;
+  border: 1px solid var(--red);
+  padding: 3px 10px;
+}
+
+.cover-body {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cover-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.cover-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.92;
+  color: #fff;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.6rem;
+}
+
+.cover-title span {
+  color: var(--red);
+}
+
+.cover-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  margin-bottom: 3rem;
+  max-width: 480px;
+}
+
+.cover-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--red);
+  margin-bottom: 2rem;
+}
+
+.cover-addressee {
+  margin-bottom: 3rem;
+}
+
+.cover-addressee-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.cover-addressee-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.cover-addressee-role {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.cover-stats {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.cover-stat {
+  padding: 1.4rem 2rem 1.4rem 0;
+  margin-right: 2rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.cover-stat:last-child { border-right: none; }
+
+.cover-stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.6rem;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.cover-stat-label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+
+/* ── SECTION LAYOUT ── */
+.section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 5rem 3rem;
+  border-bottom: 1px solid var(--light);
+}
+
+.section:last-child { border-bottom: none; }
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.section-title.danger { color: var(--red); }
+
+.section-lead {
+  font-size: 1.05rem;
+  color: var(--mid);
+  font-weight: 300;
+  max-width: 620px;
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+
+/* ── METRIC CARDS ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--light);
+  border: 1px solid var(--light);
+  margin-bottom: 3rem;
+}
+
+.metric-card {
+  background: var(--paper);
+  padding: 1.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-platform {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+
+.metric-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.metric-desc {
+  font-size: 0.75rem;
+  color: var(--mid);
+  line-height: 1.3;
+}
+
+.badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-top: 4px;
+  width: fit-content;
+}
+
+.badge-red    { background: #fde8e6; color: var(--red-dark); }
+.badge-amber  { background: #fdf0e6; color: var(--amber); }
+.badge-green  { background: #e6f4ec; color: var(--green); }
+.badge-blue   { background: var(--blue-lt); color: var(--blue); }
+
+/* ── INSIGHT ROWS ── */
+.insights { display: flex; flex-direction: column; gap: 0; }
+
+.insight-row {
+  display: grid;
+  grid-template-columns: 4px 1fr;
+  gap: 1.4rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--light);
+  align-items: start;
+}
+
+.insight-row:last-child { border-bottom: none; }
+
+.insight-bar { 
+  height: 100%;
+  min-height: 60px;
+  border-radius: 2px;
+}
+.insight-bar.red    { background: var(--red); }
+.insight-bar.amber  { background: var(--amber); }
+.insight-bar.green  { background: var(--green); }
+
+.insight-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.insight-text {
+  font-size: 0.9rem;
+  color: var(--mid);
+  line-height: 1.65;
+}
+
+/* ── BIG STAT CALLOUTS ── */
+.stat-callouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--light);
+  margin-bottom: 3rem;
+}
+
+.stat-callout {
+  background: var(--ink);
+  padding: 2.5rem 2rem;
+  color: white;
+}
+
+.stat-callout-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.stat-callout-text {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+/* ── BENCHMARK TABLE ── */
+.bench-table { width: 100%; border-collapse: collapse; }
+
+.bench-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  text-align: left;
+  padding: 0.6rem 1rem;
+  border-bottom: 2px solid var(--ink);
+  background: transparent;
+}
+
+.bench-table td {
+  font-size: 0.85rem;
+  color: var(--mid);
+  padding: 1rem 1rem;
+  border-bottom: 1px solid var(--light);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.bench-table tr:first-child td {
+  color: var(--red);
+  font-weight: 500;
+  background: #fef7f6;
+}
+
+.bench-table tr:first-child td:first-child {
+  color: var(--red-dark);
+}
+
+.bench-uni { font-weight: 500; color: var(--ink); font-size: 0.9rem; }
+
+/* ── OPPORTUNITY GRID ── */
+.opp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--light);
+}
+
+.opp-card {
+  background: var(--paper);
+  padding: 2rem 1.8rem;
+  border-top: 3px solid var(--ink);
+  transition: border-color 0.2s;
+}
+
+.opp-card:hover { border-top-color: var(--red); }
+
+.opp-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--light);
+  margin-bottom: 0.5rem;
+}
+
+.opp-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.opp-desc {
+  font-size: 0.83rem;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+/* ── VERDICT ── */
+.verdict {
+  background: var(--ink);
+  color: white;
+  padding: 5rem 3rem;
+}
+
+.verdict-inner { max-width: 860px; margin: 0 auto; }
+
+.verdict-quote {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  line-height: 1.05;
+  color: white;
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+
+.verdict-quote span { color: var(--red); }
+
+.verdict-body {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.75;
+  max-width: 580px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+/* ── NEXT STEPS ── */
+.steps { display: flex; flex-direction: column; gap: 0; margin-top: 1rem; }
+
+.step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1.2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  align-items: start;
+}
+
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: var(--red);
+  padding-top: 2px;
+}
+
+.step-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 3px;
+}
+
+.step-desc {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.55;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: #080808;
+  padding: 2rem 3rem;
+  text-align: center;
+}
+
+.footer-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.8;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cover-title    { animation: fadeUp 0.9s ease both; }
+.cover-subtitle { animation: fadeUp 0.9s 0.15s ease both; }
+.cover-stats    { animation: fadeUp 0.9s 0.3s ease both; }
+
+/* ── CRISIS BOX ── */
+.crisis-box {
+  background: var(--red);
+  color: white;
+  padding: 2rem 2.2rem;
+  margin: 2rem 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.crisis-icon {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.crisis-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.crisis-text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ── GAP BARS ── */
+.gap-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 2rem 0;
+}
+
+.gap-row { display: flex; flex-direction: column; gap: 5px; }
+
+.gap-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--mid);
+}
+
+.gap-label span:first-child { font-weight: 500; color: var(--ink); }
+
+.gap-track {
+  background: var(--light);
+  height: 8px;
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gap-fill {
+  height: 100%;
+  border-radius: 1px;
+  position: relative;
+}
+
+@keyframes growBar {
+  from { width: 0; }
+}
+
+.gap-fill { animation: growBar 1.2s cubic-bezier(0.16,1,0.3,1) both; }
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-label">Propuesta de Consultoría Digital · UCQ Querétaro · 2026</div>
+    <div class="cover-confidential">Confidencial</div>
+  </div>
+  <div class="cover-body">
+    <div class="cover-eyebrow">Diagnóstico estratégico digital</div>
+    <div class="cover-title">La brecha<br>que está<br><span>costando</span><br>alumnos.</div>
+    <div class="cover-subtitle">Un análisis sin filtros de la presencia digital de la Universidad Cuauhtémoc Querétaro y por qué sus competidores están ganando el terreno donde se toman las decisiones de inscripción.</div>
+    <div class="cover-divider"></div>
+    <div class="cover-addressee">
+      <div class="cover-addressee-label">Preparado para</div>
+      <div class="cover-addressee-name">Lic. Santiago Cardoso Casado</div>
+      <div class="cover-addressee-role">Rector · Universidad Cuauhtémoc Querétaro</div>
+    </div>
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <div class="cover-stat-num">5</div>
+        <div class="cover-stat-label">Plataformas<br>auditadas</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">6</div>
+        <div class="cover-stat-label">Brechas<br>críticas</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">0</div>
+        <div class="cover-stat-label">Estrategia de<br>conversión activa</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">$0</div>
+        <div class="cover-stat-label">Inversión en<br>LinkedIn actual</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: CONTEXTO -->
+<div class="section">
+  <div class="section-tag">01 — Contexto ejecutivo</div>
+  <div class="section-title">La decisión ya ocurrió.<br>Sin usted.</div>
+  <div class="section-lead">El 73% de los prospectos de educación superior privada toman su decisión antes de hacer cualquier llamada o visita. Lo hacen en silencio: en TikTok, en Instagram, en Google. Si la UCQ Querétaro no existe con fuerza en esos espacios, simplemente no entra en el consideration set.</div>
+
+  <div class="stat-callouts">
+    <div class="stat-callout">
+      <div class="stat-callout-num">20×</div>
+      <div class="stat-callout-text">Más engagement genera TikTok comparado con Facebook — la plataforma donde la UCQ concentra el 89% de su audiencia digital.</div>
+    </div>
+    <div class="stat-callout">
+      <div class="stat-callout-num">139K</div>
+      <div class="stat-callout-text">Likes acumulados en TikTok con apenas 7,000 seguidores. El contenido funciona — pero nadie está convirtiendo ese interés en inscripciones.</div>
+    </div>
+  </div>
+
+  <p style="font-size:0.95rem; color:var(--mid); line-height:1.75;">Tecmilenio, UVM y UNITEC no tienen mejores instalaciones ni mejores docentes que la UCQ. Tienen mejores estrategias digitales. Ese es el único campo de batalla que importa en el momento de la captación.</p>
+</div>
+
+<!-- SECTION 2: ESTADO ACTUAL -->
+<div class="section">
+  <div class="section-tag">02 — Estado actual</div>
+  <div class="section-title danger">El diagnóstico<br>es incómodo.</div>
+  <div class="section-lead">Estos son los números reales. No los de una presentación interna — los que ven los prospectos cuando buscan a la UCQ Querétaro.</div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-platform">Facebook</div>
+      <div class="metric-num">118K</div>
+      <div class="metric-desc">likes totales</div>
+      <div class="badge badge-green">Canal consolidado</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-platform">Instagram</div>
+      <div class="metric-num">14K</div>
+      <div class="metric-desc">seguidores · 1,752 posts publicados</div>
+      <div class="badge badge-amber">Subutilizado</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-platform">TikTok</div>
+      <div class="metric-num">7K</div>
+      <div class="metric-desc">seguidores vs 139K likes acumulados</div>
+      <div class="badge badge-red">Brecha crítica</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-platform">YouTube</div>
+      <div class="metric-num">—</div>
+      <div class="metric-desc">Presencia sin estrategia medible</div>
+      <div class="badge badge-red">Sin dirección</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-platform">LinkedIn</div>
+      <div class="metric-num">∅</div>
+      <div class="metric-desc">No detectado como canal activo</div>
+      <div class="badge badge-red">Ausente</div>
+    </div>
+  </div>
+
+  <div class="gap-visual">
+    <div class="gap-row">
+      <div class="gap-label"><span>Facebook</span><span>118,523</span></div>
+      <div class="gap-track"><div class="gap-fill" style="width:100%; background:var(--ink); animation-delay:0.1s"></div></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label"><span>Instagram</span><span>14,000</span></div>
+      <div class="gap-track"><div class="gap-fill" style="width:11.8%; background:var(--amber); animation-delay:0.25s"></div></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label"><span>TikTok — seguidores</span><span>7,047</span></div>
+      <div class="gap-track"><div class="gap-fill" style="width:5.9%; background:var(--red); animation-delay:0.4s"></div></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label"><span>TikTok — likes (potencial desaprovechado)</span><span>139,900</span></div>
+      <div class="gap-track"><div class="gap-fill" style="width:100%; background:var(--red); opacity:0.25; animation-delay:0.4s"></div><div class="gap-fill" style="width:5.9%; background:var(--red); margin-top:-8px; animation-delay:0.4s"></div></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-label"><span>LinkedIn</span><span>0</span></div>
+      <div class="gap-track"><div class="gap-fill" style="width:0.5%; background:#999; animation-delay:0.55s"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: SOCIAL LISTENING -->
+<div class="section">
+  <div class="section-tag">03 — Social listening</div>
+  <div class="section-title">Lo que dicen.<br>Lo que no dicen.<br>Lo que ignoran.</div>
+  <div class="section-lead">Un análisis de la conversación digital alrededor de la marca UCQ Querétaro revela patrones que no aparecen en los reportes internos de marketing.</div>
+
+  <div class="crisis-box">
+    <div class="crisis-icon">!</div>
+    <div>
+      <div class="crisis-title">Alerta de reputación activa</div>
+      <div class="crisis-text">En TikTok circula contenido sobre el cierre del plantel UCQ Puebla por irregularidades en certificados y titulación. La UCQ Querétaro no ha implementado ninguna estrategia de separación de marca. Cuando un prospecto busca "UCQ Querétaro", ese contenido aparece en los resultados y contamina la decisión de inscripción sin que la institución lo sepa ni lo gestione.</div>
+    </div>
+  </div>
+
+  <div class="insights">
+    <div class="insight-row">
+      <div class="insight-bar red"></div>
+      <div>
+        <div class="insight-title">La audiencia está envejeciendo junto con la plataforma equivocada</div>
+        <div class="insight-text">Concentrar el 89% de la presencia digital en Facebook tiene un costo invisible: la institución habla con padres de familia, no con prospectos. El segmento de 17 a 24 años — el mercado objetivo — ya migró. Su atención está en TikTok e Instagram. Cada semana que pasa sin corrección, ese gap se amplía.</div>
+      </div>
+    </div>
+    <div class="insight-row">
+      <div class="insight-bar red"></div>
+      <div>
+        <div class="insight-title">139,000 muestras de interés que nadie está convirtiendo</div>
+        <div class="insight-text">La diferencia entre 139K likes y 7K seguidores en TikTok no es un problema de contenido — es un problema de arquitectura. No existe un gancho, no existe una llamada a la acción, no existe un puente entre el interés y la inscripción. Son decenas de miles de prospectos potenciales que vieron un video, se interesaron y desaparecieron sin dejar rastro.</div>
+      </div>
+    </div>
+    <div class="insight-row">
+      <div class="insight-bar red"></div>
+      <div>
+        <div class="insight-title">1,752 publicaciones sin estrategia de retención</div>
+        <div class="insight-text">El equipo de Instagram ha publicado más de 1,700 veces para conseguir 14,000 seguidores. Eso es una publicación por cada 8 seguidores. La frecuencia no es el problema — es la ausencia de un sistema que convierta exposición en comunidad y comunidad en inscripciones.</div>
+      </div>
+    </div>
+    <div class="insight-row">
+      <div class="insight-bar amber"></div>
+      <div>
+        <div class="insight-title">La marca "Guerrero" existe en el discurso, no en la experiencia digital</div>
+        <div class="insight-text">El concepto identitario "Guerreros" aparece en captions y hashtags, pero no impregna la experiencia real del canal digital. No hay comunidad de egresados visible, no hay testimonios en video, no hay sentido de pertenencia transmitido. La competencia construye tribus; la UCQ solo nombra la suya.</div>
+      </div>
+    </div>
+    <div class="insight-row">
+      <div class="insight-bar amber"></div>
+      <div>
+        <div class="insight-title">Reputación positiva que nadie está amplificando</div>
+        <div class="insight-text">Las plataformas de reseñas muestran valoraciones favorables consistentes sobre la calidad docente y las instalaciones. Ese activo vale dinero en captación y está siendo ignorado. Ningún testimonio real, ninguna historia de egresado, ninguna prueba social está siendo convertida en contenido que influya en la decisión de un prospecto.</div>
+      </div>
+    </div>
+    <div class="insight-row">
+      <div class="insight-bar amber"></div>
+      <div>
+        <div class="insight-title">LinkedIn: el canal de la empleabilidad, completamente ausente</div>
+        <div class="insight-text">La UCQ vende futuro profesional como argumento central de captación. LinkedIn es la única red donde ese argumento se puede demostrar — con egresados empleados, con empresas aliadas, con historias reales de inserción laboral. La ausencia total en LinkedIn es la contradicción más costosa del ecosistema digital de la institución.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: BENCHMARK -->
+<div class="section">
+  <div class="section-tag">04 — Benchmarking competitivo</div>
+  <div class="section-title">Lo que sus<br>competidores<br>ya saben.</div>
+  <div class="section-lead">Universidades de perfil similar y presupuesto comparable en Querétaro. La brecha no es de calidad académica — es de dirección digital.</div>
+
+  <table class="bench-table">
+    <thead>
+      <tr>
+        <th>Universidad</th>
+        <th>Instagram</th>
+        <th>TikTok</th>
+        <th>LinkedIn</th>
+        <th>Posición</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="bench-uni">UCQ Querétaro</span></td>
+        <td>14K · bajo crecimiento · sin embudo</td>
+        <td>7K seguidores · 139K likes sin conversión</td>
+        <td>No detectado</td>
+        <td><span class="badge badge-red">Rezagada</span></td>
+      </tr>
+      <tr>
+        <td><span class="bench-uni">Tecmilenio Qro.</span></td>
+        <td>Reels de tendencia · segmentación por carrera</td>
+        <td>UGC fuerte · comunidad activa</td>
+        <td>Red de alumni activa</td>
+        <td><span class="badge badge-green">Fuerte</span></td>
+      </tr>
+      <tr>
+        <td><span class="bench-uni">UVM Querétaro</span></td>
+        <td>Campañas segmentadas · A/B testing visible</td>
+        <td>Challenges y colaboraciones</td>
+        <td>Empleabilidad como eje</td>
+        <td><span class="badge badge-green">Fuerte</span></td>
+      </tr>
+      <tr>
+        <td><span class="bench-uni">UNITEC Qro.</span></td>
+        <td>Identidad visual consistente</td>
+        <td>Contenido aspiracional</td>
+        <td>Red de egresados</td>
+        <td><span class="badge badge-amber">Medio</span></td>
+      </tr>
+      <tr>
+        <td><span class="bench-uni">UAQ (pública)</span></td>
+        <td>Community #SomosUAQ · UGC masivo</td>
+        <td>Orgánico · millones de views</td>
+        <td>Investigación y vinculación</td>
+        <td><span class="badge badge-blue">Referente</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 5: OPORTUNIDADES -->
+<div class="section">
+  <div class="section-tag">05 — Oportunidades estratégicas</div>
+  <div class="section-title">Seis palancas.<br>Resultados medibles.</div>
+  <div class="section-lead">No son recomendaciones genéricas. Son las seis intervenciones específicas que pueden revertir el diagnóstico, en orden de impacto sobre captación.</div>
+
+  <div class="opp-grid">
+    <div class="opp-card">
+      <div class="opp-num">01</div>
+      <div class="opp-title">Activar LinkedIn desde cero</div>
+      <div class="opp-desc">Perfil institucional + egresados empleados + alianzas empresariales = empleabilidad percibida. Es el driver #1 de decisión en educación privada y la única red donde se puede demostrar, no solo prometer.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-num">02</div>
+      <div class="opp-title">Convertir TikTok en embudo de inscripción</div>
+      <div class="opp-desc">El potencial ya existe — 139K likes lo prueban. Falta arquitectura: CTA claro, bio con link a landing segmentada, storytelling de "un día como Guerrero" y seguimiento de conversión.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-num">03</div>
+      <div class="opp-title">Programa UGC — activar la comunidad Guerrera</div>
+      <div class="opp-desc">Convertir a los propios estudiantes en creadores de contenido auténtico. El hashtag #SomosGuerreros tiene base — necesita estructura, incentivos y amplificación institucional para escalar.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-num">04</div>
+      <div class="opp-title">Gestión de reputación proactiva</div>
+      <div class="opp-desc">Separación activa de la crisis del plantel Puebla. Protocolo de monitoreo. Contenido de transparencia institucional que aparezca antes que el ruido cuando alguien busca "UCQ Querétaro".</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-num">05</div>
+      <div class="opp-title">Embudo digital conectado con HubSpot</div>
+      <div class="opp-desc">Redes sociales → landing pages por carrera → CRM institucional. La institución ya tiene HubSpot. El tráfico social no está siendo trackeado. Cada prospecto que no se captura es un alumno que se fue con la competencia.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-num">06</div>
+      <div class="opp-title">Posicionamiento orgánico con docentes como voceros</div>
+      <div class="opp-desc">Podcast, YouTube o blog con profesores como autoridades en su campo. Posicionar a la UCQ como fuente de conocimiento — no solo como lugar donde se paga colegiatura. Esto construye reputación y mejora el SEO simultáneamente.</div>
+    </div>
+  </div>
+</div>
+
+<!-- VERDICT -->
+<div class="verdict">
+  <div class="verdict-inner">
+    <div class="section-tag" style="color:rgba(255,255,255,0.3); margin-bottom:1.5rem;">06 — Veredicto</div>
+    <div class="verdict-quote">La UCQ Querétaro no tiene<br>un problema de calidad.<br>Tiene un problema de <span>visibilidad estratégica.</span></div>
+    <div class="verdict-body">Los activos existen: audiencia masiva en Facebook, potencial viral en TikTok, reputación positiva entre estudiantes, instalaciones nuevas, oferta académica competitiva. Lo que no existe es la arquitectura que conecte esos activos con el único objetivo que importa: más alumnos inscritos. Ese es el trabajo de consultoría — y no puede hacerlo quien está adentro del problema.</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Reunión de presentación — 45 minutos</div>
+          <div class="step-desc">Revisión del diagnóstico completo con el equipo directivo. Validación de prioridades y alcance de la intervención.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Auditoría con acceso a datos internos</div>
+          <div class="step-desc">HubSpot, Google Analytics, Meta Business Suite. Cuantificar el impacto real de las brechas en número de prospectos y costo de captación.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Hoja de ruta a 90 días</div>
+          <div class="step-desc">Plan de acción con responsables, KPIs, inversión requerida y quick wins para cada una de las seis oportunidades identificadas.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Implementación o acompañamiento</div>
+          <div class="step-desc">Según el modelo que prefiera la institución: ejecución directa de la estrategia o capacitación y mentoría al equipo interno existente.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-text">
+    Este documento es confidencial y está destinado exclusivamente al Lic. Santiago Cardoso Casado, Rector de la Universidad Cuauhtémoc Querétaro.<br>
+    Los datos de audiencia provienen de fuentes públicas (Meta, Instagram, TikTok) e investigación de mercado realizada en mayo de 2026.<br>
+    Propuesta de Consultoría Digital Independiente · Mayo 2026
+  </div>
+</div>
+
+</body>
+</html>
